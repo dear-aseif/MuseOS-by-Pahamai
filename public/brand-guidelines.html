@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuseOS — Panduan Brand & Logo Resmi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#16A34A',
+              mist: '#DCFCE7',
+              forest: '#14532D',
+              cream: '#F7F5F0',
+              warm: '#EAE6DC',
+              ink: '#171717',
+              dark: '#171717',
+              obsidian: '#121212',
+              muted: '#6B7280',
+              white: '#FFFFFF',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Typography & Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F5F0;
+      color: #171717;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Architectural Hairline Grid Borders */
+    .bento-tile {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .bento-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(31, 41, 55, 0.12);
+    }
+    .bento-tile:hover .tile-arrow {
+      transform: translate(3px, -3px);
+    }
+    .tile-arrow {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle Blueprint Grid Pattern for Logo Lab */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #EAE6DC;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #16A34A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    /* Fade-in Animation for Section Transitions */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-mist selection:text-brand-forest">
+
+  <!-- ==================== PERSISTENT TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-ink/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Lockup (Click to go Home Grid) -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 group text-left focus:outline-none">
+        <div id="nav-logo" class="w-8 h-8 transition-transform duration-200 group-hover:scale-105"></div>
+        <div class="flex items-center gap-2">
+          <span class="font-heading font-extrabold text-lg tracking-tight text-brand-ink">MuseOS</span>
+          <span class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-brand-warm text-brand-ink/80 border border-brand-ink/10">Brand Portal v1.0</span>
+        </div>
+      </button>
+
+      <!-- Center Quick Chapter Selector (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="back-to-grid-btn" onclick="navigateTo('home')" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-brand-ink text-brand-cream hover:bg-brand-green transition-colors">
+          <span>←</span>
+          <span>Kembali ke Grid</span>
+        </button>
+
+        <!-- Mobile Chapter Dropdown -->
+        <select id="mobile-nav-select" onchange="navigateTo(this.value)" class="lg:hidden font-mono text-xs bg-brand-white border border-brand-ink/20 rounded-lg px-2.5 py-1.5 text-brand-ink focus:outline-none focus:border-brand-green">
+          <option value="home">⊞ Semua Bab (Grid)</option>
+          <option value="framework">01. Framework & Esensi</option>
+          <option value="anatomy">02. Anatomi Logo</option>
+          <option value="lockup">03. Lockup & Lini Produk</option>
+          <option value="color">04. Warna & Kontras</option>
+          <option value="typography">05. Tipografi</option>
+          <option value="donts">06. Larangan Logo</option>
+          <option value="applications">07. Dunia Visual & Aset</option>
+          <option value="voice">08. Suara & Copywriting</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Dynamic View Injected Here -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-brand-ink/15 bg-brand-cream mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-muted">
+      <div class="flex items-center gap-2.5">
+        <div id="footer-logo" class="w-5 h-5"></div>
+        <span class="font-medium text-brand-ink">MuseOS Brand Guidelines</span>
+        <span>•</span>
+        <span class="font-mono">museos.example.com</span>
+      </div>
+      <div class="font-mono text-[11px]">
+        Sistem Identitas Resmi • Branded House Architecture
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 bg-brand-ink text-brand-cream px-4 py-3 rounded-xl shadow-xl border border-brand-cream/15 flex items-center gap-2.5 text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+    <span id="toast-message">Berhasil disalin</span>
+  </div>
+
+  <!-- ==================== MODAL: KELOLA PRESET PRODUK ==================== -->
+  <div id="preset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/50 backdrop-blur-sm p-4" onclick="if(event.target === this) closePresetModal()">
+    <div class="w-full max-w-lg bg-brand-white rounded-2xl border border-brand-ink/15 shadow-2xl overflow-hidden animate-fade-up">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-brand-cream/80 border-b border-brand-ink/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-brand-ink">Kelola Preset Produk</h3>
+          <p class="text-xs text-brand-muted mt-0.5">Ubah, tambah, atau hapus daftar lini produk MuseOS.</p>
+        </div>
+        <button onclick="closePresetModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-brand-muted hover:bg-brand-warm hover:text-brand-ink transition-colors" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 max-h-[65vh] overflow-y-auto space-y-5">
+        <!-- Add New Preset Form -->
+        <form onsubmit="addPresetFromModal(event)" class="flex items-center gap-2">
+          <input id="new-preset-input" type="text" placeholder="Contoh: MuseOS Agent" class="flex-1 px-3.5 py-2.5 rounded-xl border border-brand-ink/20 bg-brand-cream/40 text-xs font-mono text-brand-ink focus:outline-none focus:border-brand-green" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-green text-white text-xs font-medium hover:bg-brand-forest transition-colors shrink-0">+ Tambah</button>
+        </form>
+
+        <!-- Preset List (Inline Edit) -->
+        <div class="space-y-2.5" id="preset-modal-list">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-brand-cream/60 border-t border-brand-ink/10 flex items-center justify-between gap-3">
+        <button onclick="resetPresetsToDefault()" class="px-3.5 py-2 rounded-xl border border-brand-ink/15 bg-brand-white text-xs font-mono text-brand-muted hover:text-brand-ink hover:border-brand-ink/40 transition-colors">
+          ↺ Reset ke Default
+        </button>
+        <button onclick="closePresetModal()" class="px-5 py-2 rounded-xl bg-brand-ink text-brand-cream text-xs font-medium hover:bg-brand-green transition-colors">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. BRAND DATA: CHAPTERS & SVG LOGO GENERATOR
+     * =========================================================================
+     */
+    const CHAPTERS = [
+      { id: 'framework',    num: '01', short: 'Framework',  title: 'Framework & Esensi Brand' },
+      { id: 'anatomy',      num: '02', short: 'Anatomi',    title: 'Anatomi & Konstruksi Logo' },
+      { id: 'lockup',       num: '03', short: 'Lockup',     title: 'Lockup & Lini Produk' },
+      { id: 'color',        num: '04', short: 'Warna',      title: 'Sistem Warna & Kontras' },
+      { id: 'typography',   num: '05', short: 'Tipografi',  title: 'Tipografi' },
+      { id: 'donts',        num: '06', short: 'Larangan',   title: 'Larangan Logo' },
+      { id: 'applications', num: '07', short: 'Aplikasi',   title: 'Dunia Visual & Aset' },
+      { id: 'voice',        num: '08', short: 'Suara',      title: 'Suara & Copywriting' }
+    ];
+
+    function getLogoColors(variant) {
+      switch (variant) {
+        case 'light-on-dark':
+        case 'cream-on-dark':
+          return { head: '#F7F5F0', visor: '#171717', eyes: '#F7F5F0' };
+        case 'white-on-green':
+          return { head: '#FFFFFF', visor: '#14532D', eyes: '#FFFFFF' };
+        case 'brand-green':
+          return { head: '#16A34A', visor: '#14532D', eyes: '#FFFFFF' };
+        case 'dark-on-light':
+        default:
+          return { head: '#171717', visor: '#F7F5F0', eyes: '#171717' };
+      }
+    }
+
+    function getMuseOSSVG(variant = 'dark-on-light', options = {}) {
+      const base = getLogoColors(variant);
+      const head  = options.headOverride  || base.head;
+      const visor = options.visorOverride || base.visor;
+      const eyes  = options.eyesOverride  || base.eyes;
+
+      const headPath = 'M 26 42 C 26 24, 39 18, 56 30 L 86 52 C 95 58, 105 58, 114 52 L 144 30 C 161 18, 174 24, 174 42 L 174 146 C 174 166, 160 176, 138 176 L 62 176 C 40 176, 26 166, 26 146 Z';
+
+      const eyePaths = options.sadEyes
+        ? `<path d="M 59 121 A 15 15 0 0 0 89 121" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />
+           <path d="M 111 121 A 15 15 0 0 0 141 121" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />`
+        : `<path d="M 59 131 A 15 15 0 0 1 89 131" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />
+           <path d="M 111 131 A 15 15 0 0 1 141 131" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />`;
+
+      const clearspaceOverlay = options.showClearspace ? `
+        <g stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
+          <rect x="2" y="2" width="196" height="196" rx="12" fill="rgba(22, 163, 74, 0.06)" />
+          <rect x="26" y="22" width="148" height="154" rx="8" />
+        </g>
+        <text x="100" y="15" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#16A34A">0.25x</text>
+        <text x="100" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#16A34A">0.25x</text>
+      ` : '';
+
+      const gridOverlay = options.showGrid ? `
+        <g stroke="#16A34A" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" fill="none">
+          <line x1="100" y1="0" x2="100" y2="200" />
+          <line x1="0" y1="100" x2="200" y2="100" />
+          <line x1="26" y1="0" x2="26" y2="200" />
+          <line x1="174" y1="0" x2="174" y2="200" />
+          <line x1="0" y1="95" x2="200" y2="95" />
+          <line x1="0" y1="155" x2="200" y2="155" />
+          <circle cx="74" cy="131" r="15" />
+          <circle cx="126" cy="131" r="15" />
+        </g>
+      ` : '';
+
+      const opticalOverlay = options.showOptical ? `
+        <g>
+          <circle cx="100" cy="108" r="26" fill="none" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="100" cy="108" r="3.5" fill="#EF4444" />
+          <line x1="88" y1="108" x2="112" y2="108" stroke="#EF4444" stroke-width="1.5" />
+          <line x1="100" y1="96" x2="100" y2="120" stroke="#EF4444" stroke-width="1.5" />
+        </g>
+      ` : '';
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-full block" role="img" aria-label="MuseOS Logo">
+          ${clearspaceOverlay}
+          <path d="${headPath}" fill="${head}" />
+          <rect x="42" y="95" width="116" height="60" rx="30" fill="${visor}" />
+          ${eyePaths}
+          ${gridOverlay}
+          ${opticalOverlay}
+        </svg>
+      `;
+    }
+
+    const DEFAULT_PRESETS = ['MuseOS', 'MuseOS Studio', 'MuseOS Flow', 'MuseOS Notes', 'MuseOS Docs'];
+    const PRESETS_STORAGE_KEY = 'museos_product_presets_v1';
+
+    function loadPresets() {
+      try {
+        const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(p => String(p).trim()).filter(Boolean);
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default presets if storage is unavailable
+      }
+      return [...DEFAULT_PRESETS];
+    }
+
+    function savePresets() {
+      try {
+        localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(state.presets));
+      } catch (err) {
+        // Ignore storage quota/access errors
+      }
+    }
+
+    const state = {
+      currentView: 'home',
+      // Logo Lab State
+      labGrid: true,
+      labClearspace: false,
+      labOptical: false,
+      labVariant: 'dark-on-light',
+      labSize: 64,
+      // Lockup Builder State
+      lockupLayout: 'horizontal', // horizontal | stacked | icon | wordmark
+      lockupProduct: 'MuseOS Studio',
+      lockupTheme: 'light', // light | dark
+      presets: loadPresets(),
+      // Contrast Tester State
+      activeBgKey: 'cream',
+      // Live Type Specimen State
+      liveHeadline: 'Ruang kerja tenang untuk ide yang terus tumbuh.',
+      liveBody: 'MuseOS membantu tim dan kreator merapikan catatan, alur kerja, serta diskusi harian dalam satu tempat yang jernih dan ramah.',
+      // Applications Tab
+      appTab: 'topbar'
+    };
+
+    /**
+     * =========================================================================
+     * 2B. PRODUCT PRESET MANAGER (MODAL + INLINE EDIT + LOCALSTORAGE)
+     * =========================================================================
+     */
+    function openPresetModal(focusNew = false) {
+      const modal = document.getElementById('preset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderPresetModalList();
+      if (focusNew) {
+        setTimeout(() => {
+          const input = document.getElementById('new-preset-input');
+          if (input) input.focus();
+        }, 60);
+      }
+    }
+
+    function closePresetModal() {
+      const modal = document.getElementById('preset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderPresetModalList() {
+      const listEl = document.getElementById('preset-modal-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = state.presets.map((name, idx) => {
+        const isPrimary = name.toLowerCase() === 'museos';
+        const isOnlyOne = state.presets.length <= 1;
+        const disableDelete = isPrimary || isOnlyOne;
+        const isActive = state.lockupProduct === name;
+
+        return `
+          <div class="flex items-center gap-2 p-2.5 rounded-xl border ${isActive ? 'border-brand-green bg-brand-mist/25' : 'border-brand-ink/10 bg-brand-cream/40'}">
+            <input
+              type="text"
+              value="${name.replace(/"/g, '&quot;')}"
+              oninput="updatePresetName(${idx}, this.value)"
+              ${isPrimary ? 'title="Produk utama MuseOS"' : ''}
+              class="flex-1 px-3 py-1.5 rounded-lg border border-brand-ink/15 bg-brand-white text-xs font-mono text-brand-ink focus:outline-none focus:border-brand-green"
+            />
+            <button
+              onclick="state.lockupProduct = state.presets[${idx}]; renderPresetModalList(); renderView();"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors shrink-0 ${isActive ? 'bg-brand-green text-white border-brand-green' : 'bg-brand-white text-brand-ink border-brand-ink/15 hover:border-brand-green'}"
+              title="Pilih untuk preview"
+            >
+              ${isActive ? 'Aktif' : 'Pilih'}
+            </button>
+            <button
+              onclick="deletePreset(${idx})"
+              ${disableDelete ? 'disabled' : ''}
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-xs border transition-colors shrink-0 ${
+                disableDelete
+                  ? 'border-brand-ink/10 text-brand-muted/40 cursor-not-allowed bg-brand-cream/50'
+                  : 'border-red-200 text-red-600 bg-brand-white hover:bg-red-50'
+              }"
+              title="${isPrimary ? 'Produk utama MuseOS dilindungi' : (isOnlyOne ? 'Minimal tersisa 1 preset' : 'Hapus preset')}"
+            >
+              🗑
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePresetName(idx, newValue) {
+      const oldName = state.presets[idx];
+      const cleaned = newValue.trim();
+      if (!cleaned) return;
+      state.presets[idx] = cleaned;
+      if (state.lockupProduct === oldName) {
+        state.lockupProduct = cleaned;
+      }
+      savePresets();
+      renderView();
+    }
+
+    function addPresetFromModal(event) {
+      event.preventDefault();
+      const input = document.getElementById('new-preset-input');
+      const val = (input.value || '').trim();
+      if (!val) {
+        showToast('Masukkan nama preset produk terlebih dahulu');
+        return;
+      }
+      if (state.presets.some(p => p.toLowerCase() === val.toLowerCase())) {
+        showToast(`Preset "${val}" sudah ada`);
+        return;
+      }
+      state.presets.push(val);
+      state.lockupProduct = val;
+      savePresets();
+      input.value = '';
+      renderPresetModalList();
+      renderView();
+      showToast(`Preset "${val}" berhasil ditambahkan`);
+    }
+
+    function deletePreset(idx) {
+      const target = state.presets[idx];
+      if (!target) return;
+      if (target.toLowerCase() === 'museos' || state.presets.length <= 1) {
+        showToast('Produk utama MuseOS tidak dapat dihapus');
+        return;
+      }
+      state.presets.splice(idx, 1);
+      if (state.lockupProduct === target) {
+        state.lockupProduct = state.presets[0] || 'MuseOS';
+      }
+      savePresets();
+      renderPresetModalList();
+      renderView();
+      showToast(`Preset "${target}" berhasil dihapus`);
+    }
+
+    function resetPresetsToDefault() {
+      state.presets = [...DEFAULT_PRESETS];
+      if (!state.presets.includes(state.lockupProduct)) {
+        state.lockupProduct = 'MuseOS Studio';
+      }
+      savePresets();
+      renderPresetModalList();
+      renderView();
+      showToast('Daftar preset dikembalikan ke default');
+    }
+
+    /**
+     * =========================================================================
+     * 3. UTILITY FUNCTIONS (TOAST, COPY, SVG DOWNLOAD)
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label || text} berhasil disalin ke clipboard`);
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadLockupSVG() {
+      const layout = state.lockupLayout;
+      const isDark = state.lockupTheme === 'dark';
+      const variant = isDark ? 'cream-on-dark' : 'dark-on-light';
+      const { head, visor, eyes } = getLogoColors(variant);
+      const textColor = isDark ? '#F7F5F0' : '#1F2937';
+      const rawName = (state.lockupProduct || 'MuseOS').trim();
+      const hasSub = rawName.toLowerCase().startsWith('museos ') && rawName.length > 7;
+      const subName = hasSub ? rawName.slice(7).trim() : (rawName.toLowerCase() === 'museos' ? '' : rawName);
+
+      const headPath = `M 26 42 C 26 24, 39 18, 56 30 L 86 52 C 95 58, 105 58, 114 52 L 144 30 C 161 18, 174 24, 174 42 L 174 146 C 174 166, 160 176, 138 176 L 62 176 C 40 176, 26 166, 26 146 Z`;
+      const iconGroup = `
+        <path d="${headPath}" fill="${head}" />
+        <rect x="42" y="95" width="116" height="60" rx="30" fill="${visor}" />
+        <path d="M 59 131 A 15 15 0 0 1 89 131" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />
+        <path d="M 111 131 A 15 15 0 0 1 141 131" fill="none" stroke="${eyes}" stroke-width="10" stroke-linecap="butt" />
+      `;
+
+      let svgString = '';
+      if (layout === 'icon') {
+        svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512">${iconGroup}</svg>`;
+      } else if (layout === 'wordmark') {
+        const w = subName ? 440 : 240;
+        svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 80" width="${w * 2}" height="160">
+          <text x="16" y="54" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="44" fill="${textColor}" letter-spacing="-1">MuseOS</text>
+          ${subName ? `<rect x="210" y="20" width="2" height="40" fill="#16A34A" />
+          <text x="228" y="50" font-family="JetBrains Mono, monospace" font-weight="500" font-size="24" fill="#16A34A">${subName}</text>` : ''}
+        </svg>`;
+      } else if (layout === 'stacked') {
+        svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="640" height="520">
+          <g transform="translate(80, 16) scale(0.8)">${iconGroup}</g>
+          <text x="160" y="212" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" fill="${textColor}" letter-spacing="-1">MuseOS</text>
+          ${subName ? `<text x="160" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="16" fill="#16A34A" letter-spacing="1.5">${subName.toUpperCase()}</text>` : ''}
+        </svg>`;
+      } else {
+        // horizontal
+        const w = subName ? 520 : 340;
+        svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 120" width="${w * 2}" height="240">
+          <g transform="translate(16, 16) scale(0.44)">${iconGroup}</g>
+          <text x="118" y="74" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="44" fill="${textColor}" letter-spacing="-1">MuseOS</text>
+          ${subName ? `<rect x="312" y="38" width="2" height="44" fill="#16A34A" />
+          <text x="330" y="70" font-family="JetBrains Mono, monospace" font-weight="500" font-size="24" fill="#16A34A">${subName}</text>` : ''}
+        </svg>`;
+      }
+
+      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const slug = (subName ? `museos-${subName}` : 'museos').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.href = url;
+      a.download = `${slug}-${layout}-${state.lockupTheme}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`File SVG "${a.download}" berhasil diunduh`);
+    }
+
+    /**
+     * =========================================================================
+     * 4. NAVIGATION & SHELL RENDERING
+     * =========================================================================
+     */
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const backBtn = document.getElementById('back-to-grid-btn');
+      const mobileSelect = document.getElementById('mobile-nav-select');
+
+      desktopNav.innerHTML = CHAPTERS.map(ch => {
+        const active = state.currentView === ch.id;
+        return `
+          <button onclick="navigateTo('${ch.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            active
+              ? 'bg-brand-ink text-brand-cream'
+              : 'text-brand-ink/75 hover:bg-brand-warm hover:text-brand-ink'
+          }">
+            <span class="font-mono text-[10px] opacity-60 mr-1">${ch.num}</span>${ch.short}
+          </button>
+        `;
+      }).join('');
+
+      if (state.currentView === 'home') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+      } else {
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('flex');
+      }
+
+      mobileSelect.value = state.currentView;
+    }
+
+    function navigateTo(viewId) {
+      state.currentView = viewId;
+      renderNavigation();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChapterHeader(num, title, subtitle) {
+      return `
+        <div class="mb-8 pb-6 border-b border-brand-ink/15 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-green font-medium mb-2">
+              <span>Bab ${num}</span>
+              <span>/</span>
+              <span>MuseOS Brand System</span>
+            </div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight text-brand-ink">${title}</h1>
+            <p class="mt-2 text-brand-muted max-w-2xl text-sm sm:text-base leading-relaxed">${subtitle}</p>
+          </div>
+          <button onclick="navigateTo('home')" class="self-start md:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-brand-ink/15 bg-brand-white text-xs font-mono font-medium text-brand-ink hover:border-brand-green hover:text-brand-green transition-colors">
+            <span>⊞</span>
+            <span>Lihat Semua Bab</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderChapterFooter(currentId) {
+      const idx = CHAPTERS.findIndex(c => c.id === currentId);
+      const prev = idx > 0 ? CHAPTERS[idx - 1] : null;
+      const next = idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+
+      return `
+        <div class="mt-14 pt-6 border-t border-brand-ink/15 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${prev ? `
+            <button onclick="navigateTo('${prev.id}')" class="group flex items-center justify-between p-5 rounded-2xl bg-brand-white border border-brand-ink/15 hover:border-brand-ink transition-all text-left">
+              <div>
+                <div class="font-mono text-[11px] text-brand-muted uppercase tracking-wider">← Bab Sebelumnya</div>
+                <div class="font-heading font-bold text-lg text-brand-ink mt-1">${prev.num}. ${prev.title}</div>
+              </div>
+            </button>
+          ` : `
+            <button onclick="navigateTo('home')" class="group flex items-center justify-between p-5 rounded-2xl bg-brand-white border border-brand-ink/15 hover:border-brand-ink transition-all text-left">
+              <div>
+                <div class="font-mono text-[11px] text-brand-muted uppercase tracking-wider">← Kembali</div>
+                <div class="font-heading font-bold text-lg text-brand-ink mt-1">Bento Overview Grid</div>
+              </div>
+            </button>
+          `}
+
+          ${next ? `
+            <button onclick="navigateTo('${next.id}')" class="group flex items-center justify-between p-5 rounded-2xl bg-brand-ink text-brand-cream hover:bg-brand-green transition-all text-left sm:text-right">
+              <div class="w-full">
+                <div class="font-mono text-[11px] opacity-70 uppercase tracking-wider">Bab Berikutnya →</div>
+                <div class="font-heading font-bold text-lg mt-1">${next.num}. ${next.title}</div>
+              </div>
+            </button>
+          ` : `
+            <button onclick="navigateTo('home')" class="group flex items-center justify-between p-5 rounded-2xl bg-brand-green text-brand-white hover:bg-brand-forest transition-all text-left sm:text-right">
+              <div class="w-full">
+                <div class="font-mono text-[11px] opacity-80 uppercase tracking-wider">Selesai ✓</div>
+                <div class="font-heading font-bold text-lg mt-1">Kembali ke Bento Grid</div>
+              </div>
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 5. VIEW RENDERERS (HOME BENTO GRID + 8 INTERACTIVE SECTIONS)
+     * =========================================================================
+     */
+    function renderHomeBento() {
+      return `
+        <div class="animate-fade-up">
+          <!-- Architectural Hero Intro -->
+          <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-mist text-brand-forest font-mono text-xs font-medium mb-4 border border-brand-green/20">
+                <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+                <span>Panduan Identitas Resmi • museos.example.com</span>
+              </div>
+              <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-brand-ink max-w-3xl">
+                Sistem Brand & Logo <span class="text-brand-green">MuseOS</span>.
+              </h1>
+            </div>
+            <p class="text-brand-muted text-sm sm:text-base max-w-md leading-relaxed">
+              Acuan visual tunggal untuk seluruh lini produk MuseOS—dirancang agar tetap tenang, ramah, cerdas, dan konsisten dari produk utama hingga turunannya.
+            </p>
+          </div>
+
+          <!-- DROPBOX-INSPIRED ARCHITECTURAL BENTO GRID (8 INTERACTIVE TILES) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+            <!-- TILE 1: Framework & Esensi (Col 5) -->
+            <button onclick="navigateTo('framework')" class="bento-tile md:col-span-5 bg-brand-obsidian text-brand-cream rounded-2xl p-6 sm:p-7 border border-brand-dark text-left flex flex-col justify-between min-h-[260px] relative overflow-hidden">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-cream/60">01 / FRAMEWORK</span>
+                <span class="tile-arrow text-lg text-brand-green">↗</span>
+              </div>
+              <div class="my-5">
+                <div class="inline-block px-2.5 py-1 rounded-md bg-brand-cream/10 font-mono text-[11px] text-brand-mist mb-3">Arketipe Brand</div>
+                <p class="font-heading font-bold text-xl sm:text-2xl leading-snug">
+                  “Sahabat cerdas yang enak diajak diskusi.”
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-brand-cream/15">
+                <span class="font-heading font-bold text-base">Framework & Esensi</span>
+                <span class="font-mono text-[11px] text-brand-cream/60">Tenang • Ramah • Jelas</span>
+              </div>
+            </button>
+
+            <!-- TILE 2: Anatomi Logo (Col 7 - Signature Centerpiece) -->
+            <button onclick="navigateTo('anatomy')" class="bento-tile md:col-span-7 bg-brand-white text-brand-ink rounded-2xl p-6 sm:p-7 border border-brand-ink/15 text-left flex flex-col justify-between min-h-[260px] blueprint-grid relative overflow-hidden">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-muted">02 / INTERACTIVE LAB</span>
+                <span class="tile-arrow text-lg text-brand-ink">↗</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-6 my-2">
+                <div class="max-w-xs">
+                  <h2 class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight">Anatomi & Konstruksi Logo</h2>
+                  <p class="text-sm text-brand-muted mt-2">Uji grid geometri, zona aman clearspace 25%, dan skala minimum favicon secara langsung.</p>
+                </div>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 bg-brand-cream/90 rounded-2xl border border-brand-ink/15 p-3 shadow-sm">
+                  ${getMuseOSSVG('dark-on-light', { showGrid: true })}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-3">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-brand-mist text-brand-forest">Grid Geometri</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-brand-warm text-brand-ink">Clearspace 0.25x</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-brand-warm text-brand-ink">Min 24px</span>
+              </div>
+            </button>
+
+            <!-- TILE 3: Lockup & Lini Produk (Col 7) -->
+            <button onclick="navigateTo('lockup')" class="bento-tile md:col-span-7 bg-brand-green text-brand-white rounded-2xl p-6 sm:p-7 border border-brand-forest/20 text-left flex flex-col justify-between min-h-[240px]">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-mist">03 / BRANDED HOUSE GENERATOR</span>
+                <span class="tile-arrow text-lg">↗</span>
+              </div>
+              <div class="my-5 bg-brand-forest/35 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-brand-white/20 flex items-center gap-3.5">
+                <div class="w-11 h-11 shrink-0">${getMuseOSSVG('white-on-green')}</div>
+                <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight">MuseOS</span>
+                <span class="h-6 w-[2px] bg-brand-mist/60"></span>
+                <span class="font-mono text-sm sm:text-base text-brand-mist">Studio</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-heading font-bold text-xl">Lockup & Arsitektur Lini Produk</h2>
+                  <p class="text-xs sm:text-sm text-brand-mist/90 mt-0.5">Buat lockup produk turunan & unduh file SVG resmi.</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- TILE 4: Sistem Warna (Col 5) -->
+            <button onclick="navigateTo('color')" class="bento-tile md:col-span-5 bg-brand-warm text-brand-ink rounded-2xl p-6 sm:p-7 border border-brand-ink/15 text-left flex flex-col justify-between min-h-[240px]">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-muted">04 / PALET & KONTRAS</span>
+                <span class="tile-arrow text-lg">↗</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 my-4">
+                <div class="h-20 rounded-xl bg-brand-cream border border-brand-ink/15 p-2 flex flex-col justify-end">
+                  <span class="font-mono text-[10px] font-medium">#F7F5F0</span>
+                </div>
+                <div class="h-20 rounded-xl bg-brand-dark text-brand-cream p-2 flex flex-col justify-end">
+                  <span class="font-mono text-[10px] font-medium">#171717</span>
+                </div>
+                <div class="h-20 rounded-xl bg-brand-obsidian text-brand-cream p-2 flex flex-col justify-end">
+                  <span class="font-mono text-[10px] font-medium">#121212</span>
+                </div>
+                <div class="h-20 rounded-xl bg-brand-green text-brand-white p-2 flex flex-col justify-end">
+                  <span class="font-mono text-[10px] font-medium">#16A34A</span>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-heading font-bold text-xl">Sistem Warna & Kontras</h2>
+                <p class="text-xs sm:text-sm text-brand-muted mt-0.5">Rasio 60–30–10, salin HEX, dan penguji kontras logo.</p>
+              </div>
+            </button>
+
+            <!-- TILE 5: Tipografi (Col 4) -->
+            <button onclick="navigateTo('typography')" class="bento-tile md:col-span-4 bg-brand-white text-brand-ink rounded-2xl p-6 border border-brand-ink/15 text-left flex flex-col justify-between min-h-[230px]">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-muted">05 / TIPOGRAFI</span>
+                <span class="tile-arrow text-lg">↗</span>
+              </div>
+              <div class="my-3">
+                <div class="font-heading font-extrabold text-5xl tracking-tight text-brand-ink">Aa</div>
+                <div class="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px] text-brand-muted">
+                  <span class="px-2 py-0.5 rounded bg-brand-cream border border-brand-ink/10">Plus Jakarta Sans</span>
+                  <span class="px-2 py-0.5 rounded bg-brand-cream border border-brand-ink/10">Inter</span>
+                  <span class="px-2 py-0.5 rounded bg-brand-cream border border-brand-ink/10">JetBrains Mono</span>
+                </div>
+              </div>
+              <div class="font-heading font-bold text-lg">Spesimen Tipografi Live</div>
+            </button>
+
+            <!-- TILE 6: Larangan Penggunaan Logo (Col 4) -->
+            <button onclick="navigateTo('donts')" class="bento-tile md:col-span-4 bg-brand-cream text-brand-ink rounded-2xl p-6 border border-brand-ink/15 text-left flex flex-col justify-between min-h-[230px]">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-red-600 font-medium">06 / LARANGAN LOGO</span>
+                <span class="tile-arrow text-lg">↗</span>
+              </div>
+              <div class="my-3 flex items-center justify-center py-2">
+                <div class="relative w-24 h-24 flex items-center justify-center">
+                  <div class="w-20 h-20 opacity-45" style="transform: scaleX(1.35) rotate(-10deg);">
+                    ${getMuseOSSVG('dark-on-light')}
+                  </div>
+                  <span class="absolute -top-1 -right-2 w-7 h-7 rounded-full bg-red-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow">✕</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-lg">6 Aturan Larangan Visual</div>
+                <p class="text-xs text-brand-muted mt-0.5">Hal yang tidak boleh dilakukan pada ikon MuseOS.</p>
+              </div>
+            </button>
+
+            <!-- TILE 7: Dunia Visual & Aset (Col 4) -->
+            <button onclick="navigateTo('applications')" class="bento-tile md:col-span-4 bg-brand-mist text-brand-forest rounded-2xl p-6 border border-brand-green/25 text-left flex flex-col justify-between min-h-[230px]">
+              <div class="flex items-start justify-between w-full">
+                <span class="font-mono text-xs text-brand-forest/75">07 / APLIKASI</span>
+                <span class="tile-arrow text-lg">↗</span>
+              </div>
+              <div class="my-3 bg-brand-white/85 rounded-xl p-3 border border-brand-green/20 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <div class="w-4 h-4">${getMuseOSSVG('dark-on-light')}</div>
+                    <span class="font-heading font-bold text-[11px] text-brand-ink">MuseOS Workspace</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-brand-green text-white text-[9px] font-medium">Baru</span>
+                </div>
+                <div class="h-2 w-3/4 bg-brand-warm rounded mb-1.5"></div>
+                <div class="h-2 w-1/2 bg-brand-warm rounded"></div>
+              </div>
+              <div class="font-heading font-bold text-lg">Dunia Visual & Penempatan</div>
+            </button>
+
+            <!-- TILE 8: Suara & Copywriting (Full Width Bar Col 12) -->
+            <button onclick="navigateTo('voice')" class="bento-tile md:col-span-12 bg-brand-white text-brand-ink rounded-2xl p-6 border border-brand-ink/15 text-left flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-start sm:items-center gap-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-brand-warm text-brand-ink font-medium shrink-0">08 / SUARA</span>
+                <div>
+                  <h2 class="font-heading font-bold text-xl">Suara Brand & Panduan Copywriting</h2>
+                  <p class="text-sm text-brand-muted">Contoh kalimat "Gunakan Ini" vs "Hindari Ini" serta CTA resmi untuk museos.example.com.</p>
+                </div>
+              </div>
+              <span class="tile-arrow font-mono text-xs font-medium px-4 py-2 rounded-xl bg-brand-ink text-brand-cream shrink-0">Buka Panduan ↗</span>
+            </button>
+
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 01: FRAMEWORK & ESENSI ====================
+    function renderFramework() {
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('01', 'Framework & Esensi Brand', 'Fondasi rasa, karakter suara, dan dunia visual yang menjaga MuseOS tetap manusiawi di setiap titik sentuh produk.')}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Core Essence Card -->
+            <div class="lg:col-span-7 bg-brand-ink text-brand-cream rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-brand-mist">Esensi Utama</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-3 leading-tight">
+                  Tenang, ramah, dan mudah dipahami.
+                </h2>
+                <p class="mt-4 text-brand-cream/80 leading-relaxed text-sm sm:text-base">
+                  Pengguna datang ke MuseOS untuk menjernihkan pikiran, bukan untuk berhadapan dengan antarmuka yang bising atau istilah teknis yang mengintimidasi. Setiap elemen visual harus memberi ruang bernapas.
+                </p>
+              </div>
+              <div class="mt-8 pt-6 border-t border-brand-cream/15 grid grid-cols-3 gap-4">
+                <div>
+                  <div class="font-mono text-xs text-brand-mist">01</div>
+                  <div class="font-heading font-bold text-base mt-1">Tenang</div>
+                  <p class="text-xs text-brand-cream/65 mt-1">Ruang lega & warna kertas pagi.</p>
+                </div>
+                <div>
+                  <div class="font-mono text-xs text-brand-mist">02</div>
+                  <div class="font-heading font-bold text-base mt-1">Ramah</div>
+                  <p class="text-xs text-brand-cream/65 mt-1">Maskot visor tersenyum yang hangat.</p>
+                </div>
+                <div>
+                  <div class="font-mono text-xs text-brand-mist">03</div>
+                  <div class="font-heading font-bold text-base mt-1">Jelas</div>
+                  <p class="text-xs text-brand-cream/65 mt-1">Struktur rapi tanpa jargon rumit.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brand Archetype Card -->
+            <div class="lg:col-span-5 bg-brand-white rounded-2xl p-7 sm:p-9 border border-brand-ink/15 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-brand-green">Arketipe Suara</span>
+                <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mt-3 text-brand-ink leading-snug">
+                  “Sahabat cerdas yang enak diajak diskusi.”
+                </h3>
+                <p class="mt-4 text-brand-muted text-sm leading-relaxed">
+                  MuseOS bukan guru yang menggurui, bukan pula brosur korporat yang kaku. Ia berbicara layaknya rekan kerja yang jernih berpikirnya, suportif, dan langsung membantu memecahkan masalah.
+                </p>
+              </div>
+              <div class="mt-6 p-4 rounded-xl bg-brand-cream border border-brand-ink/10 flex items-center gap-3.5">
+                <div class="w-12 h-12 shrink-0">${getMuseOSSVG('dark-on-light')}</div>
+                <div class="text-xs text-brand-ink/80 leading-relaxed">
+                  <strong class="font-heading text-brand-ink block">Makna Maskot Visor Tersenyum</strong>
+                  Siluet telinga membentuk huruf "M" halus dengan visor tersenyum—simbol teknologi cerdas yang selalu menyambut pengguna.
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual World Pillars -->
+            <div class="lg:col-span-6 bg-brand-white rounded-2xl p-7 border border-brand-ink/15">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-brand-mist text-brand-forest font-medium">Pilar Visual 01</span>
+                <span class="text-xl">☀️</span>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-brand-ink">Meja Kerja Terang</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">
+                Dunia visual yang bersih dan teratur: catatan rapi, layar bersih tanpa distraksi, dan cahaya alami pagi yang lembut. Mencerminkan fokus dan kejelasan kerja.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-ink/10">Catatan Rapi</span>
+                <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-ink/10">Layar Bersih</span>
+                <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-ink/10">Cahaya Pagi</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-brand-warm/60 rounded-2xl p-7 border border-brand-ink/15">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-brand-white text-brand-ink font-medium border border-brand-ink/10">Pilar Visual 02</span>
+                <span class="text-xl">☕</span>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-brand-ink">Ruang Diskusi Santai</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">
+                Suasana kolaboratif yang hangat: papan sketsa, buku terbuka, dan secangkir kopi hangat. Mencerminkan keterbukaan ide dan proses kreatif yang alami.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-3 py-1 rounded-lg bg-brand-white border border-brand-ink/10">Papan Sketsa</span>
+                <span class="px-3 py-1 rounded-lg bg-brand-white border border-brand-ink/10">Buku Terbuka</span>
+                <span class="px-3 py-1 rounded-lg bg-brand-white border border-brand-ink/10">Kopi Hangat</span>
+              </div>
+            </div>
+          </div>
+
+          ${renderChapterFooter('framework')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 02: ANATOMI & KONSTRUKSI LOGO ====================
+    function renderAnatomy() {
+      const stageBg = state.labVariant === 'light-on-dark' ? 'bg-brand-ink' : 'bg-brand-white';
+
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('02', 'Anatomi & Konstruksi Logo', 'Eksplorasi geometri maskot visor tersenyum MuseOS, aturan zona aman (clearspace), dan batas ukuran minimum untuk media digital maupun cetak.')}
+
+          <!-- Interactive Logo Lab -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <!-- Left Stage -->
+            <div class="lg:col-span-8 ${stageBg} rounded-2xl border border-brand-ink/15 p-6 sm:p-10 flex flex-col items-center justify-center min-h-[380px] relative blueprint-grid transition-colors">
+              <div class="w-64 h-64 sm:w-72 sm:h-72 transition-all duration-300">
+                ${getMuseOSSVG(state.labVariant, {
+                  showGrid: state.labGrid,
+                  showClearspace: state.labClearspace,
+                  showOptical: state.labOptical
+                })}
+              </div>
+              <div class="mt-6 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-brand-cream/90 text-brand-ink border border-brand-ink/15">Rasio 1:1 (Square Mark)</span>
+                <span class="px-2.5 py-1 rounded-md bg-brand-cream/90 text-brand-ink border border-brand-ink/15">Clearspace: 0.25x</span>
+                <span class="px-2.5 py-1 rounded-md bg-brand-cream/90 text-brand-ink border border-brand-ink/15">Visor Capsule + 2 Smiling Arcs</span>
+              </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="lg:col-span-4 bg-brand-white rounded-2xl border border-brand-ink/15 p-6 flex flex-col justify-between gap-6">
+              <div>
+                <h3 class="font-heading font-bold text-lg text-brand-ink mb-1">Kontrol Lab Logo</h3>
+                <p class="text-xs text-brand-muted mb-5">Aktifkan lapisan panduan untuk melihat konstruksi resmi.</p>
+
+                <!-- Toggles -->
+                <div class="space-y-3">
+                  <label class="flex items-center justify-between p-3.5 rounded-xl border border-brand-ink/10 bg-brand-cream/60 cursor-pointer hover:border-brand-green transition-colors">
+                    <div>
+                      <div class="font-heading font-bold text-sm text-brand-ink">Grid Konstruksi</div>
+                      <div class="text-[11px] text-brand-muted">Simetri telinga, visor & busur mata</div>
+                    </div>
+                    <input type="checkbox" ${state.labGrid ? 'checked' : ''} onchange="state.labGrid = this.checked; renderView();" class="w-5 h-5 accent-brand-green cursor-pointer">
+                  </label>
+
+                  <label class="flex items-center justify-between p-3.5 rounded-xl border border-brand-ink/10 bg-brand-cream/60 cursor-pointer hover:border-brand-green transition-colors">
+                    <div>
+                      <div class="font-heading font-bold text-sm text-brand-ink">Clearspace (Ruang Kosong)</div>
+                      <div class="text-[11px] text-brand-muted">Zona aman minimal 0.25x di semua sisi</div>
+                    </div>
+                    <input type="checkbox" ${state.labClearspace ? 'checked' : ''} onchange="state.labClearspace = this.checked; renderView();" class="w-5 h-5 accent-brand-green cursor-pointer">
+                  </label>
+
+                  <label class="flex items-center justify-between p-3.5 rounded-xl border border-brand-ink/10 bg-brand-cream/60 cursor-pointer hover:border-brand-green transition-colors">
+                    <div>
+                      <div class="font-heading font-bold text-sm text-brand-ink">Titik Pusat Optik</div>
+                      <div class="text-[11px] text-brand-muted">Keseimbangan visual pusat ikon</div>
+                    </div>
+                    <input type="checkbox" ${state.labOptical ? 'checked' : ''} onchange="state.labOptical = this.checked; renderView();" class="w-5 h-5 accent-brand-green cursor-pointer">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Variant Switcher -->
+              <div class="pt-4 border-t border-brand-ink/10">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-brand-muted mb-2.5">Varian Warna Resmi</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="state.labVariant='dark-on-light'; renderView();" class="py-2 px-2 rounded-lg text-xs font-medium border ${state.labVariant === 'dark-on-light' ? 'bg-brand-ink text-brand-cream border-brand-ink' : 'bg-brand-cream text-brand-ink border-brand-ink/15'}">Dark</button>
+                  <button onclick="state.labVariant='light-on-dark'; renderView();" class="py-2 px-2 rounded-lg text-xs font-medium border ${state.labVariant === 'light-on-dark' ? 'bg-brand-ink text-brand-cream border-brand-ink' : 'bg-brand-cream text-brand-ink border-brand-ink/15'}">Light</button>
+                  <button onclick="state.labVariant='brand-green'; renderView();" class="py-2 px-2 rounded-lg text-xs font-medium border ${state.labVariant === 'brand-green' ? 'bg-brand-green text-white border-brand-green' : 'bg-brand-cream text-brand-ink border-brand-ink/15'}">Green</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimum Size & Favicon Stress Test -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 class="font-heading font-bold text-xl text-brand-ink">Uji Ukuran Minimum & Favicon</h3>
+                <p class="text-sm text-brand-muted mt-1">Geser slider untuk menguji keterbacaan maskot MuseOS dari 16px hingga 128px.</p>
+              </div>
+              <div class="flex items-center gap-3 bg-brand-cream px-4 py-2 rounded-xl border border-brand-ink/10">
+                <span class="font-mono text-xs text-brand-muted">Ukuran:</span>
+                <span id="size-readout" class="font-mono font-bold text-base text-brand-green">${state.labSize}px</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <!-- Live Slider & Preview -->
+              <div class="md:col-span-7 flex flex-col gap-5">
+                <input type="range" min="16" max="128" value="${state.labSize}" oninput="state.labSize = Number(this.value); document.getElementById('size-readout').textContent = this.value + 'px'; document.getElementById('live-size-box').style.width = this.value + 'px'; document.getElementById('live-size-box').style.height = this.value + 'px';" class="w-full" />
+                <div class="h-40 rounded-xl bg-brand-cream border border-brand-ink/10 flex items-center justify-center">
+                  <div id="live-size-box" style="width: ${state.labSize}px; height: ${state.labSize}px;" class="transition-all duration-75">
+                    ${getMuseOSSVG('dark-on-light')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Browser Favicon Mockup + Specs -->
+              <div class="md:col-span-5 space-y-4">
+                <div class="rounded-xl border border-brand-ink/15 overflow-hidden bg-brand-warm/60">
+                  <div class="px-3 py-2 flex items-center gap-1.5 border-b border-brand-ink/10">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-ink/20"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-ink/20"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-ink/20"></span>
+                    <div class="ml-2 bg-brand-white px-3 py-1 rounded-t-lg border border-b-0 border-brand-ink/10 flex items-center gap-2 text-xs font-medium text-brand-ink">
+                      <div class="w-4 h-4 shrink-0">${getMuseOSSVG('dark-on-light')}</div>
+                      <span>MuseOS — Workspace</span>
+                    </div>
+                  </div>
+                  <div class="px-4 py-2.5 bg-brand-white font-mono text-[11px] text-brand-muted">
+                    https://museos.example.com
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="p-3 rounded-xl bg-brand-cream border border-brand-ink/10">
+                    <div class="font-mono font-bold text-sm text-brand-ink">16 px</div>
+                    <div class="text-[11px] text-brand-muted mt-0.5">Favicon Tab</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-brand-cream border border-brand-ink/10">
+                    <div class="font-mono font-bold text-sm text-brand-green">24 px</div>
+                    <div class="text-[11px] text-brand-muted mt-0.5">Min. Digital</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-brand-cream border border-brand-ink/10">
+                    <div class="font-mono font-bold text-sm text-brand-ink">12 mm</div>
+                    <div class="text-[11px] text-brand-muted mt-0.5">Min. Cetak</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${renderChapterFooter('anatomy')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 03: LOCKUP & ARSITEKTUR LINI PRODUK ====================
+    function renderLockup() {
+      const presets = state.presets;
+      const isDark = state.lockupTheme === 'dark';
+      const variant = isDark ? 'cream-on-dark' : 'dark-on-light';
+
+      const rawName = (state.lockupProduct || 'MuseOS').trim();
+      const hasSub = rawName.toLowerCase().startsWith('museos ') && rawName.length > 7;
+      const subName = hasSub ? rawName.slice(7).trim() : (rawName.toLowerCase() === 'museos' ? '' : rawName);
+
+      let previewMarkup = '';
+      if (state.lockupLayout === 'icon') {
+        previewMarkup = `<div class="w-28 h-28">${getMuseOSSVG(variant)}</div>`;
+      } else if (state.lockupLayout === 'wordmark') {
+        previewMarkup = `
+          <div class="flex items-center gap-3.5">
+            <span class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tight ${isDark ? 'text-brand-cream' : 'text-brand-ink'}">MuseOS</span>
+            ${subName ? `<span class="h-8 w-[2px] bg-brand-green"></span><span class="font-mono font-medium text-xl sm:text-2xl text-brand-green">${subName}</span>` : ''}
+          </div>
+        `;
+      } else if (state.lockupLayout === 'stacked') {
+        previewMarkup = `
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-24 h-24">${getMuseOSSVG(variant)}</div>
+            <div class="text-center">
+              <div class="font-heading font-extrabold text-3xl tracking-tight ${isDark ? 'text-brand-cream' : 'text-brand-ink'}">MuseOS</div>
+              ${subName ? `<div class="font-mono font-medium text-sm tracking-widest uppercase text-brand-green mt-1">${subName}</div>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        // horizontal
+        previewMarkup = `
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 shrink-0">${getMuseOSSVG(variant)}</div>
+            <div class="flex items-center gap-3.5 flex-wrap">
+              <span class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight ${isDark ? 'text-brand-cream' : 'text-brand-ink'}">MuseOS</span>
+              ${subName ? `<span class="h-7 w-[2px] bg-brand-green"></span><span class="font-mono font-medium text-lg sm:text-xl text-brand-green">${subName}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('03', 'Sistem Lockup & Arsitektur Lini Produk', 'MuseOS menerapkan arsitektur Branded House—satu identitas induk yang menaungi seluruh produk turunan secara konsisten dan mudah dikenali.')}
+
+          <!-- Live Branded House Generator -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 overflow-hidden mb-8">
+            <!-- Controls Topbar -->
+            <div class="p-5 sm:p-6 border-b border-brand-ink/10 bg-brand-cream/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <!-- Layout Tabs -->
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  { id: 'horizontal', label: 'Horizontal' },
+                  { id: 'stacked', label: 'Stacked' },
+                  { id: 'icon', label: 'Icon Only' },
+                  { id: 'wordmark', label: 'Wordmark' }
+                ].map(t => `
+                  <button onclick="state.lockupLayout='${t.id}'; renderView();" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    state.lockupLayout === t.id ? 'bg-brand-ink text-brand-cream' : 'bg-brand-white text-brand-ink border border-brand-ink/15 hover:border-brand-ink'
+                  }">${t.label}</button>
+                `).join('')}
+              </div>
+
+              <!-- Theme & Download -->
+              <div class="flex items-center gap-2">
+                <button onclick="state.lockupTheme = state.lockupTheme === 'light' ? 'dark' : 'light'; renderView();" class="px-3.5 py-1.5 rounded-lg text-xs font-mono border border-brand-ink/15 bg-brand-white hover:border-brand-ink">
+                  ${isDark ? '☀ Mode Terang' : '☾ Mode Gelap'}
+                </button>
+                <button onclick="downloadLockupSVG()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium bg-brand-green text-white hover:bg-brand-forest transition-colors shadow-sm">
+                  <span>↓</span>
+                  <span>Unduh SVG</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Stage -->
+            <div class="${isDark ? 'bg-brand-obsidian' : 'bg-brand-cream'} min-h-[260px] p-8 sm:p-12 flex items-center justify-center transition-colors">
+              ${previewMarkup}
+            </div>
+
+            <!-- Product Line Presets & Custom Input -->
+            <div class="p-5 sm:p-6 border-t border-brand-ink/10 bg-brand-white flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] text-brand-muted uppercase mr-1">Preset Produk:</span>
+                ${presets.map(p => `
+                  <button onclick="state.lockupProduct='${p.replace(/'/g, "\\'")}'; renderView();" class="px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                    state.lockupProduct === p ? 'bg-brand-mist text-brand-forest border-brand-green' : 'bg-brand-cream/70 text-brand-ink border-brand-ink/10 hover:border-brand-ink/30'
+                  }">${p}</button>
+                `).join('')}
+                <button onclick="openPresetModal(true)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border border-dashed border-brand-green/60 text-brand-forest bg-brand-mist/30 hover:bg-brand-mist transition-colors" title="Tambah preset produk baru">
+                  <span>+</span>
+                  <span>Tambah</span>
+                </button>
+                <button onclick="openPresetModal(false)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-brand-ink/15 text-brand-ink bg-brand-white hover:border-brand-ink hover:bg-brand-cream transition-colors" title="Ubah atau hapus preset produk">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>Kelola Preset</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" value="${state.lockupProduct}" oninput="state.lockupProduct = this.value; renderView();" placeholder="Ketik nama lini produk..." class="w-full md:w-56 px-3.5 py-2 rounded-xl border border-brand-ink/20 text-xs font-mono bg-brand-cream/40 focus:outline-none focus:border-brand-green" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Branded House Rules Table -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6 sm:p-8">
+            <h3 class="font-heading font-bold text-xl text-brand-ink mb-2">Aturan Arsitektur Branded House</h3>
+            <p class="text-sm text-brand-muted mb-6">Pedoman jelas tentang elemen yang wajib dikunci lintas produk vs elemen yang boleh beradaptasi per produk turunan.</p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-brand-ink/15 font-mono text-xs text-brand-muted uppercase">
+                    <th class="py-3 pr-4">Elemen Identitas</th>
+                    <th class="py-3 px-4">Wajib Sama (Dikunci)</th>
+                    <th class="py-3 pl-4">Boleh Fleksibel per Produk Turunan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-brand-ink/10">
+                  <tr>
+                    <td class="py-4 pr-4 font-heading font-bold text-brand-ink">Logo & Favicon</td>
+                    <td class="py-4 px-4 text-brand-ink/80">Ikon maskot visor tersenyum MuseOS selalu menjadi ikon induk.</td>
+                    <td class="py-4 pl-4 text-brand-muted">Label modul di sebelah kanan menggunakan JetBrains Mono.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 pr-4 font-heading font-bold text-brand-ink">Sistem Warna</td>
+                    <td class="py-4 px-4 text-brand-ink/80">Latar <code class="font-mono text-xs bg-brand-cream px-1.5 py-0.5 rounded">#F7F5F0</code>, teks <code class="font-mono text-xs bg-brand-cream px-1.5 py-0.5 rounded">#1F2937</code>, CTA <code class="font-mono text-xs bg-brand-mist text-brand-forest px-1.5 py-0.5 rounded">#16A34A</code>.</td>
+                    <td class="py-4 pl-4 text-brand-muted">1 warna aksen pastel sekunder hanya untuk badge kategori fitur.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 pr-4 font-heading font-bold text-brand-ink">Tipografi</td>
+                    <td class="py-4 px-4 text-brand-ink/80">Plus Jakarta Sans (Heading), Inter (Body), JetBrains Mono (Label).</td>
+                    <td class="py-4 pl-4 text-brand-muted">Skala ukuran menyesuaikan kepadatan UI aplikasi vs landing page.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 pr-4 font-heading font-bold text-brand-ink">Visual & Foto</td>
+                    <td class="py-4 px-4 text-brand-ink/80">Cahaya pagi alami, tekstur matte, kesan tenang & ramah.</td>
+                    <td class="py-4 pl-4 text-brand-muted">Properti visual (mis. papan sketsa untuk Studio, catatan untuk Notes).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${renderChapterFooter('lockup')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 04: SISTEM WARNA & MATRIKS KONTRAS ====================
+    function renderColor() {
+      const coreColors = [
+        { name: 'Krem Kertas Pagi', hex: '#F7F5F0', role: 'Light Background (60%)', textDark: true, desc: 'Kanvas utama mode terang, kartu konten, dan materi presentasi.' },
+        { name: 'Arang Lembut', hex: '#1F2937', role: 'Teks Mode Terang (30%)', textDark: false, desc: 'Tipografi utama mode terang dan struktur garis.' },
+        { name: 'Hijau Utama Workspace', hex: '#16A34A', role: 'Primary CTA (10%)', textDark: false, desc: 'Tombol aksi utama, tautan aktif, dan penanda status sukses.' },
+      ];
+
+      const supportColors = [
+        { name: 'Dark Base (Obsidian)', hex: '#121212', textDark: false },
+        { name: 'Dark Surface', hex: '#171717', textDark: false },
+        { name: 'Putih Bersih', hex: '#FFFFFF', textDark: true },
+        { name: 'Kertas Hangat', hex: '#EAE6DC', textDark: true },
+        { name: 'Hijau Kabut', hex: '#DCFCE7', textDark: true },
+        { name: 'Hijau Hutan', hex: '#14532D', textDark: false },
+        { name: 'Abu Netral', hex: '#6B7280', textDark: false },
+      ];
+
+      const bgOptions = {
+        cream:    { label: 'Krem Kertas Pagi', bg: '#F7F5F0', logo: 'dark-on-light', ratio: '13.4:1', wcag: 'AAA', rule: 'Gunakan varian Dark-on-Light (#1F2937) untuk kontras maksimal di atas kanvas utama.' },
+        obsidian: { label: 'Dark Base (Paling Gelap)', bg: '#121212', logo: 'cream-on-dark', ratio: '17.3:1', wcag: 'AAA', rule: 'Latar utama dashboard dark mode (#121212). Gunakan varian Light-on-Dark agar maskot menonjol.' },
+        dark:     { label: 'Dark Surface (Panel/Card)', bg: '#171717', logo: 'cream-on-dark', ratio: '16.5:1', wcag: 'AAA', rule: 'Latar sidebar, topbar, dan kartu pada dashboard dark mode (#171717).' },
+        white:    { label: 'Putih Bersih', bg: '#FFFFFF', logo: 'dark-on-light', ratio: '14.7:1', wcag: 'AAA', rule: 'Ideal untuk dokumen cetak, kartu UI bersih, dan presentasi.' },
+        green:    { label: 'Hijau Utama Workspace', bg: '#16A34A', logo: 'white-on-green', ratio: '3.4:1 (Large/Icon)', wcag: 'AA Large', rule: 'Gunakan ikon putih solid di atas latar Hijau Utama untuk tombol atau banner kampanye.' },
+        forest:   { label: 'Hijau Hutan', bg: '#14532D', logo: 'cream-on-dark', ratio: '9.8:1', wcag: 'AAA', rule: 'Alternatif latar gelap bernuansa brand untuk hero section atau merch.' },
+      };
+      const activeBg = bgOptions[state.activeBgKey];
+
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('04', 'Sistem Warna & Matriks Kontras', 'Palet MuseOS memadukan kehangatan kertas pagi dengan ketegasan arang lembut serta aksen hijau workspace. Klik warna mana saja untuk menyalin kode HEX.')}
+
+          <!-- Core 3 Colors -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            ${coreColors.map(c => `
+              <button onclick="copyText('${c.hex}', '${c.name} (${c.hex})')" class="group text-left rounded-2xl border border-brand-ink/15 overflow-hidden bg-brand-white hover:shadow-md transition-all">
+                <div style="background-color: ${c.hex};" class="h-36 p-5 flex flex-col justify-between ${c.textDark ? 'text-brand-ink' : 'text-white'}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs opacity-80">${c.role}</span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity">Salin HEX</span>
+                  </div>
+                  <div class="font-mono font-bold text-2xl">${c.hex}</div>
+                </div>
+                <div class="p-5">
+                  <div class="font-heading font-bold text-lg text-brand-ink">${c.name}</div>
+                  <p class="text-xs text-brand-muted mt-1 leading-relaxed">${c.desc}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Supporting Tokens -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
+            ${supportColors.map(c => `
+              <button onclick="copyText('${c.hex}', '${c.name} (${c.hex})')" class="p-3.5 rounded-xl border border-brand-ink/15 text-left transition-transform hover:-translate-y-0.5" style="background-color: ${c.hex}; color: ${c.textDark ? '#1F2937' : '#FFFFFF'};">
+                <div class="font-heading font-bold text-xs">${c.name}</div>
+                <div class="font-mono text-[11px] opacity-80 mt-1">${c.hex}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- 60-30-10 Proportion Bar -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6 mb-8">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading font-bold text-base text-brand-ink">Aturan Proporsi Warna (60–30–10)</h3>
+              <span class="font-mono text-xs text-brand-muted">Keseimbangan Visual</span>
+            </div>
+            <div class="h-10 rounded-xl overflow-hidden flex border border-brand-ink/15 font-mono text-xs font-medium">
+              <div style="width: 60%;" class="bg-brand-cream text-brand-ink flex items-center justify-center border-r border-brand-ink/15">60% Krem</div>
+              <div style="width: 30%;" class="bg-brand-ink text-brand-cream flex items-center justify-center border-r border-brand-ink/15">30% Arang</div>
+              <div style="width: 10%;" class="bg-brand-green text-white flex items-center justify-center">10%</div>
+            </div>
+          </div>
+
+          <!-- Interactive Logo-on-Background Contrast Tester -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6 sm:p-8">
+            <h3 class="font-heading font-bold text-xl text-brand-ink mb-1">Penguji Kontras Logo pada Latar</h3>
+            <p class="text-sm text-brand-muted mb-6">Pilih latar belakang di bawah untuk melihat varian logo resmi dan status aksesibilitas WCAG.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 rounded-2xl p-10 flex flex-col items-center justify-center min-h-[260px] border border-brand-ink/15 transition-colors" style="background-color: ${activeBg.bg};">
+                <div class="w-32 h-32">
+                  ${getMuseOSSVG(activeBg.logo)}
+                </div>
+                <div class="mt-5 px-3 py-1 rounded-full bg-black/15 backdrop-blur-sm text-xs font-mono ${state.activeBgKey === 'cream' || state.activeBgKey === 'white' ? 'text-brand-ink bg-brand-ink/10' : 'text-white'}">
+                  ${activeBg.label} (${activeBg.bg})
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="grid grid-cols-1 gap-2">
+                  ${Object.entries(bgOptions).map(([key, item]) => `
+                    <button onclick="state.activeBgKey='${key}'; renderView();" class="flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
+                      state.activeBgKey === key ? 'border-brand-green bg-brand-mist/40' : 'border-brand-ink/10 bg-brand-cream/40 hover:border-brand-ink/30'
+                    }">
+                      <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-md border border-brand-ink/15" style="background-color: ${item.bg};"></span>
+                        <span class="font-medium text-sm text-brand-ink">${item.label}</span>
+                      </div>
+                      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-brand-white border border-brand-ink/10 text-brand-forest">${item.wcag}</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="p-4 rounded-xl bg-brand-cream border border-brand-ink/10 text-xs leading-relaxed">
+                  <div class="flex items-center justify-between font-mono mb-1.5">
+                    <span class="text-brand-muted">Rasio Kontras:</span>
+                    <span class="font-bold text-brand-green">${activeBg.ratio} • ${activeBg.wcag}</span>
+                  </div>
+                  <p class="text-brand-ink/85">${activeBg.rule}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${renderChapterFooter('color')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 05: TIPOGRAFI ====================
+    function renderTypography() {
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('05', 'Tipografi', 'Tiga keluarga font Google Fonts bekerja sama menciptakan hierarki yang hangat, jernih, dan terstruktur di seluruh produk MuseOS.')}
+
+          <!-- 3 Font Family Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+            <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-brand-mist text-brand-forest">Heading • 700 / 800</span>
+              <div class="font-heading font-extrabold text-5xl text-brand-ink mt-5">Aa</div>
+              <div class="font-heading font-bold text-xl text-brand-ink mt-3">Plus Jakarta Sans</div>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Untuk judul utama, headline landing page, dan nama lini produk MuseOS.</p>
+            </div>
+
+            <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-brand-cream text-brand-ink border border-brand-ink/10">Body • 400 / 500</span>
+              <div class="font-body font-normal text-5xl text-brand-ink mt-5">Aa</div>
+              <div class="font-heading font-bold text-xl text-brand-ink mt-3">Inter</div>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Untuk paragraf panjang, deskripsi UI, dokumentasi, dan caption media sosial.</p>
+            </div>
+
+            <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-brand-ink text-brand-cream">Accent / UI • 500</span>
+              <div class="font-mono font-medium text-5xl text-brand-ink mt-5">Aa</div>
+              <div class="font-heading font-bold text-xl text-brand-ink mt-3">JetBrains Mono</div>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Untuk label kategori, badge modul turunan, versi sistem, dan shortcut.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Live Type Specimen -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="font-heading font-bold text-xl text-brand-ink">Editor Spesimen Langsung</h3>
+                <p class="text-xs text-brand-muted">Ketik teks kamu sendiri di bawah untuk menguji hierarki tipografi MuseOS.</p>
+              </div>
+              <span class="font-mono text-[11px] text-brand-green bg-brand-mist px-2.5 py-1 rounded self-start">Live Preview</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <div>
+                <label class="block font-mono text-[11px] text-brand-muted uppercase mb-1.5">Teks Headline</label>
+                <input type="text" value="${state.liveHeadline}" oninput="state.liveHeadline = this.value; document.querySelectorAll('.live-h-target').forEach(el => el.textContent = this.value);" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-ink/20 bg-brand-cream/40 text-sm focus:outline-none focus:border-brand-green" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-brand-muted uppercase mb-1.5">Teks Paragraf</label>
+                <input type="text" value="${state.liveBody}" oninput="state.liveBody = this.value; document.querySelectorAll('.live-b-target').forEach(el => el.textContent = this.value);" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-ink/20 bg-brand-cream/40 text-sm focus:outline-none focus:border-brand-green" />
+              </div>
+            </div>
+
+            <!-- Scale Rows -->
+            <div class="divide-y divide-brand-ink/10">
+              <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+                <div class="md:col-span-3 font-mono text-xs text-brand-muted">Display • 48px / 1.1</div>
+                <div class="md:col-span-9 font-heading font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-tight text-brand-ink live-h-target">${state.liveHeadline}</div>
+              </div>
+              <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+                <div class="md:col-span-3 font-mono text-xs text-brand-muted">H1 • 32px / 1.2</div>
+                <div class="md:col-span-9 font-heading font-bold text-2xl sm:text-3xl leading-[1.2] text-brand-ink live-h-target">${state.liveHeadline}</div>
+              </div>
+              <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+                <div class="md:col-span-3 font-mono text-xs text-brand-muted">Body • 16px / 1.6</div>
+                <div class="md:col-span-9 font-body text-base leading-[1.6] text-brand-ink/85 live-b-target">${state.liveBody}</div>
+              </div>
+              <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-3 font-mono text-xs text-brand-muted">Mono Badge • 12px</div>
+                <div class="md:col-span-9 flex flex-wrap gap-2">
+                  <span class="font-mono font-medium text-xs px-3 py-1 rounded-md bg-brand-mist text-brand-forest">MUSEOS STUDIO v2.4</span>
+                  <span class="font-mono font-medium text-xs px-3 py-1 rounded-md bg-brand-cream border border-brand-ink/15 text-brand-ink">⌘ + K QUICK SEARCH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${renderChapterFooter('typography')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 06: LARANGAN PENGGUNAAN LOGO ====================
+    function renderDonts() {
+      const dontItems = [
+        {
+          title: 'Jangan meregangkan proporsi',
+          desc: 'Selalu kunci rasio aspek 1:1 saat mengubah ukuran logo.',
+          preview: `<div class="w-24 h-24" style="transform: scaleX(1.45) scaleY(0.75);">${getMuseOSSVG('dark-on-light')}</div>`
+        },
+        {
+          title: 'Jangan memutar atau memiringkan',
+          desc: 'Maskot MuseOS harus selalu berdiri tegak dan stabil.',
+          preview: `<div class="w-24 h-24" style="transform: rotate(-18deg);">${getMuseOSSVG('dark-on-light')}</div>`
+        },
+        {
+          title: 'Jangan menambah neon glow / shadow',
+          desc: 'Hindari efek bayangan berat atau pendaran neon yang merusak kesan tenang.',
+          preview: `<div class="w-24 h-24" style="filter: drop-shadow(0 0 14px #22C55E) drop-shadow(6px 10px 4px rgba(0,0,0,0.45));">${getMuseOSSVG('brand-green')}</div>`
+        },
+        {
+          title: 'Jangan mengubah kombinasi warna',
+          desc: 'Jangan mewarnai visor atau mata di luar 3 varian resmi.',
+          preview: `<div class="w-24 h-24">${getMuseOSSVG('dark-on-light', { headOverride: '#EC4899', visorOverride: '#FACC15', eyesOverride: '#3B82F6' })}</div>`
+        },
+        {
+          title: 'Jangan taruh di latar kontras rendah',
+          desc: 'Pastikan siluet maskot selalu terbaca jelas oleh semua pengguna.',
+          preview: `<div class="w-full h-full flex items-center justify-center rounded-xl" style="background: #CBD5E1;"><div class="w-24 h-24">${getMuseOSSVG('dark-on-light', { headOverride: '#94A3B8', visorOverride: '#CBD5E1', eyesOverride: '#94A3B8' })}</div></div>`
+        },
+        {
+          title: 'Jangan mengubah ekspresi maskot',
+          desc: 'Dilarang menggambar ulang bentuk telinga atau mengubah busur senyum.',
+          preview: `<div class="w-24 h-24">${getMuseOSSVG('dark-on-light', { sadEyes: true })}</div>`
+        },
+      ];
+
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('06', 'Larangan Penggunaan Logo', 'Menjaga integritas maskot MuseOS sama pentingnya dengan cara menggunakannya. Hindari 6 kesalahan umum berikut di seluruh materi.')}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${dontItems.map((item, i) => `
+              <div class="bg-brand-white rounded-2xl border border-brand-ink/15 overflow-hidden flex flex-col">
+                <div class="h-44 bg-brand-cream/60 p-6 flex items-center justify-center relative border-b border-brand-ink/10">
+                  ${item.preview}
+                  <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-sm">✕</span>
+                  <span class="absolute top-3 left-3 font-mono text-[11px] text-brand-muted">0${i + 1}</span>
+                </div>
+                <div class="p-5">
+                  <h3 class="font-heading font-bold text-base text-brand-ink">${item.title}</h3>
+                  <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">${item.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${renderChapterFooter('donts')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 07: DUNIA VISUAL & PENEMPATAN ASET ====================
+    function renderApplications() {
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('07', 'Dunia Visual & Penempatan Aset', 'Contoh penerapan nyata identitas MuseOS pada antarmuka aplikasi, media sosial, dan landing page museos.example.com.')}
+
+          <!-- Interactive Mockup Tabs -->
+          <div class="bg-brand-white rounded-2xl border border-brand-ink/15 overflow-hidden mb-8">
+            <div class="p-4 border-b border-brand-ink/10 bg-brand-cream/50 flex flex-wrap gap-2">
+              ${[
+                { id: 'topbar', label: 'A. Workspace Topbar UI' },
+                { id: 'social', label: 'B. Kartu Media Sosial' },
+                { id: 'hero',   label: 'C. Website Hero Header' }
+              ].map(t => `
+                <button onclick="state.appTab='${t.id}'; renderView();" class="px-4 py-2 rounded-xl text-xs font-medium transition-colors ${
+                  state.appTab === t.id ? 'bg-brand-ink text-brand-cream' : 'bg-brand-white text-brand-ink border border-brand-ink/15 hover:border-brand-ink'
+                }">${t.label}</button>
+              `).join('')}
+            </div>
+
+            <div class="p-6 sm:p-10 bg-brand-warm/40 flex items-center justify-center min-h-[320px]">
+              ${state.appTab === 'topbar' ? `
+                <!-- Mockup A: Workspace Topbar UI -->
+                <div class="w-full max-w-3xl rounded-2xl bg-brand-cream border border-brand-ink/15 shadow-lg overflow-hidden">
+                  <div class="px-5 py-3.5 bg-brand-white border-b border-brand-ink/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-7 h-7">${getMuseOSSVG('dark-on-light')}</div>
+                      <span class="font-heading font-bold text-sm text-brand-ink">MuseOS</span>
+                      <span class="text-brand-ink/25">/</span>
+                      <span class="font-mono text-xs text-brand-muted">Catatan Mingguan</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="hidden sm:inline-block font-mono text-[11px] px-2.5 py-1 rounded-lg bg-brand-cream text-brand-muted">⌘K Cari</span>
+                      <span class="px-3.5 py-1.5 rounded-lg bg-brand-green text-white text-xs font-medium">Bagikan</span>
+                    </div>
+                  </div>
+                  <div class="p-6 sm:p-8">
+                    <span class="font-mono text-[11px] text-brand-green bg-brand-mist px-2 py-0.5 rounded">DRAFT RAPI</span>
+                    <h4 class="font-heading font-extrabold text-2xl text-brand-ink mt-2">Rencana Rilis Fitur Q1</h4>
+                    <p class="text-sm text-brand-muted mt-2 max-w-lg leading-relaxed">Semua catatan diskusi tim tersusun rapi dalam satu kanvas terang tanpa distraksi.</p>
+                  </div>
+                </div>
+              ` : state.appTab === 'social' ? `
+                <!-- Mockup B: Social Media Post Card -->
+                <div class="w-full max-w-sm aspect-square rounded-2xl bg-brand-cream border border-brand-ink/15 shadow-lg p-7 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7">${getMuseOSSVG('dark-on-light')}</div>
+                      <span class="font-heading font-bold text-sm">MuseOS</span>
+                    </div>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-brand-warm text-brand-ink">TIPS KERJA</span>
+                  </div>
+                  <div>
+                    <h4 class="font-heading font-extrabold text-2xl leading-tight text-brand-ink">
+                      Pikiran yang rapi dimulai dari ruang kerja yang <span class="text-brand-green">tenang</span>.
+                    </h4>
+                    <p class="text-xs text-brand-muted mt-3 leading-relaxed">Atur catatan, ide, dan diskusi harianmu di satu tempat yang enak dilihat.</p>
+                  </div>
+                  <div class="pt-4 border-t border-brand-ink/10 flex items-center justify-between font-mono text-[11px] text-brand-muted">
+                    <span>museos.example.com</span>
+                    <span class="text-brand-green font-medium">Coba Gratis →</span>
+                  </div>
+                </div>
+              ` : `
+                <!-- Mockup C: Website Hero Header -->
+                <div class="w-full max-w-3xl rounded-2xl bg-brand-cream border border-brand-ink/15 shadow-lg p-8 sm:p-10 text-center">
+                  <div class="w-14 h-14 mx-auto mb-4">${getMuseOSSVG('dark-on-light')}</div>
+                  <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-brand-mist text-brand-forest">museos.example.com</span>
+                  <h4 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-ink mt-4 tracking-tight">
+                    Ruang diskusi cerdas untuk ide terbaikmu.
+                  </h4>
+                  <p class="text-sm text-brand-muted mt-3 max-w-md mx-auto leading-relaxed">
+                    Satu ekosistem kerja yang tenang, ramah, dan mudah dipahami untuk seluruh lini produktivitasmu.
+                  </p>
+                  <div class="mt-6 flex items-center justify-center gap-3">
+                    <span class="px-5 py-2.5 rounded-xl bg-brand-green text-white text-xs font-medium shadow-sm">Coba Ruang Kerjamu</span>
+                    <span class="px-5 py-2.5 rounded-xl bg-brand-white border border-brand-ink/15 text-brand-ink text-xs font-medium">Lihat Cara Kerjanya</span>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Photography & Visual Direction Do's & Don'ts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-brand-white rounded-2xl border border-brand-green/30 p-6">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-brand-forest bg-brand-mist px-2.5 py-1 rounded mb-4">✓ Lakukan (Visual Do's)</div>
+              <ul class="space-y-2.5 text-sm text-brand-ink/85">
+                <li>• Gunakan cahaya alami pagi yang lembut dan merata.</li>
+                <li>• Tampilkan tekstur matte, kertas catatan rapi, meja kayu terang, dan kopi hangat.</li>
+                <li>• Jaga ruang kosong (whitespace) yang lega di sekitar objek utama.</li>
+              </ul>
+            </div>
+            <div class="bg-brand-white rounded-2xl border border-red-200 p-6">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-red-700 bg-red-50 px-2.5 py-1 rounded mb-4">✕ Hindari (Visual Don'ts)</div>
+              <ul class="space-y-2.5 text-sm text-brand-ink/85">
+                <li>• Hindari foto stok korporat kaku (berjabat tangan di ruang kaca).</li>
+                <li>• Hindari pencahayaan gelap dramatis atau efek neon cyberpunk.</li>
+                <li>• Jangan menaruh maskot MuseOS sebagai objek 3D acak di dalam foto.</li>
+              </ul>
+            </div>
+          </div>
+
+          ${renderChapterFooter('applications')}
+        </div>
+      `;
+    }
+
+    // ==================== CHAPTER 08: SUARA & COPYWRITING ====================
+    function renderVoice() {
+      const comparisons = [
+        {
+          context: 'Onboarding Pengguna Baru',
+          good: '“Selamat datang di MuseOS. Yuk rapikan catatan pertamamu dalam 2 menit.”',
+          bad: '“Inisialisasi sistem workspace berhasil. Silakan konfigurasi parameter entitas Anda.”'
+        },
+        {
+          context: 'Pesan Error / Gangguan',
+          good: '“Koneksi sempat terputus. Tenang, catatanmu aman—kita coba simpan ulang ya.”',
+          bad: '“ERROR 503: Transaksi gagal diproses oleh server. Hubungi administrator segera!”'
+        },
+        {
+          context: 'Pengenalan Fitur Baru',
+          good: '“Sekarang kamu bisa ubah sketsa diskusi jadi daftar tugas yang rapi otomatis.”',
+          bad: '“Solusi revolusioner #1 berbasis AI tercanggih untuk akselerasi sinergi bisnis Anda!”'
+        }
+      ];
+
+      const ctas = [
+        'Mulai diskusi di museos.example.com',
+        'Coba ruang kerjamu',
+        'Lihat cara kerjanya',
+        'Rapikan catatanmu sekarang'
+      ];
+
+      return `
+        <div class="animate-fade-up">
+          ${renderChapterHeader('08', 'Suara & Copywriting', 'Setiap kata yang ditulis MuseOS harus terdengar seperti sahabat cerdas yang enak diajak diskusi—hangat, jelas, dan langsung membantu.')}
+
+          <!-- Side-by-Side Comparison Cards -->
+          <div class="space-y-4 mb-8">
+            ${comparisons.map(c => `
+              <div class="bg-brand-white rounded-2xl border border-brand-ink/15 p-5 sm:p-6">
+                <div class="font-mono text-xs text-brand-muted uppercase tracking-wider mb-4">${c.context}</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-brand-mist/45 border border-brand-green/25">
+                    <div class="font-mono text-[11px] font-bold text-brand-forest mb-1.5">✓ GUNAKAN INI</div>
+                    <p class="text-sm font-medium text-brand-ink leading-relaxed">${c.good}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-red-50/70 border border-red-200">
+                    <div class="font-mono text-[11px] font-bold text-red-700 mb-1.5">✕ HINDARI INI</div>
+                    <p class="text-sm text-brand-ink/75 leading-relaxed">${c.bad}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Approved CTA Chips -->
+          <div class="bg-brand-ink text-brand-cream rounded-2xl p-6 sm:p-8">
+            <h3 class="font-heading font-bold text-xl mb-1">Call to Action (CTA) Resmi</h3>
+            <p class="text-xs sm:text-sm text-brand-cream/70 mb-5">Klik chip di bawah untuk menyalin teks CTA yang sudah sesuai karakter suara MuseOS.</p>
+            <div class="flex flex-wrap gap-2.5">
+              ${ctas.map(cta => `
+                <button onclick="copyText('${cta}', 'CTA')" class="px-4 py-2.5 rounded-xl bg-brand-green text-white text-xs sm:text-sm font-medium hover:bg-brand-forest transition-colors shadow-sm">
+                  ${cta}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${renderChapterFooter('voice')}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 6. MAIN ROUTER & INITIALIZATION
+     * =========================================================================
+     */
+    function renderView() {
+      const root = document.getElementById('app-root');
+      switch (state.currentView) {
+        case 'framework':    root.innerHTML = renderFramework(); break;
+        case 'anatomy':      root.innerHTML = renderAnatomy(); break;
+        case 'lockup':       root.innerHTML = renderLockup(); break;
+        case 'color':        root.innerHTML = renderColor(); break;
+        case 'typography':   root.innerHTML = renderTypography(); break;
+        case 'donts':        root.innerHTML = renderDonts(); break;
+        case 'applications': root.innerHTML = renderApplications(); break;
+        case 'voice':        root.innerHTML = renderVoice(); break;
+        default:             root.innerHTML = renderHomeBento(); break;
+      }
+    }
+
+    window.onload = function () {
+      document.getElementById('nav-logo').innerHTML = getMuseOSSVG('dark-on-light');
+      document.getElementById('footer-logo').innerHTML = getMuseOSSVG('dark-on-light');
+      renderNavigation();
+      renderView();
+    };
+  </script>
+</body>
+</html>

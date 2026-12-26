@@ -1,0 +1,1 @@
+{"agent_id":"<UUID_AGENT_DI_TABEL_AGENTS>","events_file":"events.jsonl","operator_email":"operator-agent@contoh.com","password_file":"~/.config/museos/operator-password","publishable_key":"<ANON_KEY_SUPABASE>","supabase_url":"https://<REF_PROYEK_SUPABASE>.supabase.co"}
