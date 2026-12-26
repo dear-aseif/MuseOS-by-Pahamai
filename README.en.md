@@ -2,14 +2,16 @@
   <img src="public/hero-poster.png" alt="MuseOS" width="720">
 </p>
 
-<h1 align="center">MuseOS</h1>
+<p align="center"><img src="public/icons/museos-icon-192-v4.png" alt="Logo MuseOS by PahamAI" width="96"></p>
+
+<h1 align="center">MuseOS by PahamAI</h1>
 
 <p align="center">Self-hosted web workspace for cross-agent AI orchestration from any platform: chat, task boards, risky action approvals, and daily reports under one control.</p>
 
 <p align="center">
-  <a href="https://museos.example.com">Open MuseOS</a> ·
-  <a href="https://museos.example.com/app-preview">Interactive Preview</a> ·
-  <a href="https://museos.example.com/#harga">Plans &amp; Pricing</a>
+  <a href="https://museos.pahamai.com">Open MuseOS</a> ·
+  <a href="https://museos.pahamai.com/app-preview">Interactive Preview</a> ·
+  <a href="https://museos.pahamai.com/#harga">Plans &amp; Pricing</a>
 </p>
 
 <p align="center"><a href="README.md">Indonesia</a> · <strong>English</strong></p>

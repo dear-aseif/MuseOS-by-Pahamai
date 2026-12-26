@@ -2,14 +2,16 @@
   <img src="public/hero-poster.png" alt="MuseOS" width="720">
 </p>
 
-<h1 align="center">MuseOS</h1>
+<p align="center"><img src="public/icons/museos-icon-192-v4.png" alt="Logo MuseOS by PahamAI" width="96"></p>
+
+<h1 align="center">MuseOS by PahamAI</h1>
 
 <p align="center">Ruang kerja web self-host untuk orkestrasi lintas agent AI dari platform mana pun: chat, papan tugas, persetujuan berisiko, dan laporan harian dalam satu kendali.</p>
 
 <p align="center">
-  <a href="https://museos.example.com">Buka MuseOS</a> ·
-  <a href="https://museos.example.com/app-preview">Pratinjau Interaktif</a> ·
-  <a href="https://museos.example.com/#harga">Harga &amp; Jalur</a>
+  <a href="https://museos.pahamai.com">Buka MuseOS</a> ·
+  <a href="https://museos.pahamai.com/app-preview">Pratinjau Interaktif</a> ·
+  <a href="https://museos.pahamai.com/#harga">Harga &amp; Jalur</a>
 </p>
 
 <p align="center"><strong>Indonesia</strong> · <a href="README.en.md">English</a></p>
