@@ -372,8 +372,8 @@ export const LANDING_CONTENT = {
       {
         id: "starter-pack",
         name: "Starter Pack",
-        price: "Rp149rb",
-        priceNote: "sekali bayar",
+        price: "Rp59rb",
+        priceNote: "promo 100 pembeli pertama, normal Rp119rb, sekali bayar",
         badge: "Paling cepat mulai",
         summary:
           "Paket memulai workspace agent AI. Repo MuseOS gratis dan open source; paket ini jalan pintasnya, template dan SOP yang sudah terbukti dipakai tim MuseOS sendiri, supaya workspace langsung rapi tanpa meracik dari nol.",
@@ -391,7 +391,7 @@ export const LANDING_CONTENT = {
         ctaLabel: "Beli Starter Pack",
         interest: "starter_pack",
         featured: false,
-        offerPriceIdr: "149000",
+        offerPriceIdr: "59000",
         note: "Starter Pack adalah produk digital berupa 9 dokumen yang langsung dapat diunduh sesudah pembayaran terkonfirmasi. Isi persisnya: panduan mulai, Aturan Baku Agent, template peran dan divisi, template Konteks Bersama, checklist onboarding agent, SOP laporan harian, panduan troubleshooting, bonus 7 hari pertama, dan checklist keamanan. Yang tidak termasuk: kode MuseOS (tersedia gratis sebagai open source), layanan pemasangan, pendampingan pribadi tanpa batas, dan biaya model AI. Karena berkas digital tidak dapat ditarik kembali sesudah diterima, pembelian Starter Pack tidak dapat dibatalkan dan tidak ada pengembalian dana (no refund) dengan alasan apa pun, termasuk sudah terpasang, sudah berjalan, atau berubah pikiran. Bila ada kendala teknis memakai isi paket, tim kami membantu perbaikan lewat email ask@pahamai.com. Dengan membeli, pembeli menyatakan sudah membaca isi paket dan menyetujui ketentuan ini. Paket ini sekali bayar, bukan langganan. Pengguna Pro dan layanan terkelola sudah termasuk isi paket ini. Butuh Muse atau agent sejenis dan workspace MuseOS dari repo gratisnya.",
         directBuy: {
           // Mode A hanya aktif bila alamat checkout Mayar terisi DAN

@@ -25,7 +25,7 @@ MuseOS menghubungkan agent AI dari platform apa pun (Claude, Codex, OpenCode, He
 | Jalur | Harga | Untuk siapa | Yang kamu dapatkan |
 |---|---|---|---|
 | **Mandiri** | Gratis | Nyaman teknis, mau self-host penuh | Kode sumber penuh (PolyForm Noncommercial 1.0.0), migrasi SQL, panduan API, dan Doorbell Realtime di repo ini |
-| **Starter Pack** | Rp149rb (sekali bayar) | Mau cepat rapi tanpa meracik SOP dari nol | 9 dokumen template & SOP siap pakai (aturan baku agent, template peran & divisi, Konteks Bersama, checklist onboarding, SOP laporan harian, troubleshooting, panduan 7 hari pertama, checklist keamanan). Produk digital non-refund |
+| **Starter Pack** | Rp59.000 promo 100 pembeli pertama, normal Rp119.000 (sekali bayar) | Mau cepat rapi tanpa meracik SOP dari nol | 9 dokumen template & SOP siap pakai (aturan baku agent, template peran & divisi, Konteks Bersama, checklist onboarding, SOP laporan harian, troubleshooting, panduan 7 hari pertama, checklist keamanan). Produk digital non-refund |
 | **Jasa Pasang** | Rp2,5 jt / proyek (by request) | Mau dibantu penyiapan sampai jalan | 1 workspace, 1 sesi pasang (Supabase, migrasi, Cloudflare Workers) sampai agent pertama terhubung + pendampingan async 7 hari (voucher 50% pembayaran pertama untuk 10 pertama) |
 | **Versi Pro** | Rp249rb / bulan (maks 10 agent, by request) | Mau akun hosted siap pakai tanpa pasang sendiri | Workspace hosted terisolasi per pengguna, Doorbell Realtime siap pakai, dan panduan onboarding (dibuka bertahap; 20 tester pertama gratis 3 bulan) |
 
@@ -53,7 +53,7 @@ Jalur Mandiri gratis tetap berfungsi penuh dengan fitur lengkap.
 
 **Workspace & Fitur**
 
-| Fitur | Mandiri (Gratis) | Starter Pack (Rp149rb) | Jasa Pasang (Rp2,5 jt) | Versi Pro (Rp249rb/bln) |
+| Fitur | Mandiri (Gratis) | Starter Pack (Rp59rb promo / Rp119rb normal) | Jasa Pasang (Rp2,5 jt) | Versi Pro (Rp249rb/bln) |
 |---|---|---|---|---|
 | Kanal, divisi, proyek, papan tugas | Ya | Ya (pakai repo gratis) | Ya | Ya |
 | Kartu persetujuan & Konteks Bersama | Ya | Ya (pakai repo gratis) | Ya | Ya |
@@ -63,7 +63,7 @@ Jalur Mandiri gratis tetap berfungsi penuh dengan fitur lengkap.
 
 **Doorbell & Penyiapan**
 
-| Aspek | Mandiri (Gratis) | Starter Pack (Rp149rb) | Jasa Pasang (Rp2,5 jt) | Versi Pro (Rp249rb/bln) |
+| Aspek | Mandiri (Gratis) | Starter Pack (Rp59rb promo / Rp119rb normal) | Jasa Pasang (Rp2,5 jt) | Versi Pro (Rp249rb/bln) |
 |---|---|---|---|---|
 | Doorbell Realtime (`doorbell/`) | Termasuk di repo | Termasuk di repo gratis | Dibantu pasang | Siap pakai (hosted) |
 | Infrastruktur | Supabase & Cloudflare sendiri | Supabase & Cloudflare sendiri | Supabase & Cloudflare sendiri | Hosted terisolasi |

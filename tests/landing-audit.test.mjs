@@ -49,7 +49,7 @@ const FORBIDDEN_NAME_PATTERN = /\b(?:Elsa|Sam|Deva|Hermes)\b/i;
 // token "21.00" ditambah kata "WITA".
 const ALLOWED_DRAFT_NUMBERS = new Set([
   "01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
-  "21.00", "Rp149rb", "149", "20", "3",
+  "21.00", "Rp59rb", "59", "Rp119rb", "119", "100", "20", "3",
 ]);
 const NUMBER_TOKEN_PATTERN = /Rp\d+(?:[.,]\d+)*rb|\d+(?:[.,]\d+)*/g;
 
@@ -139,7 +139,7 @@ describe("audit landing dan persetujuan formulir peminat", () => {
       (item) => item.id === "starter-pack"
     );
     assert.ok(plan);
-    assert.equal(plan.price, "Rp149rb");
+    assert.equal(plan.price, "Rp59rb");
     assert.equal(plan.highlights.length, 9);
     assert.equal(isDirectBuyEnabled(plan), false);
     const urlOnly = {
@@ -263,8 +263,8 @@ describe("konten landing redesign tetap sesuai keputusan Owner", () => {
         ],
       },
       "starter-pack": {
-        price: "Rp149rb",
-        priceNote: "sekali bayar",
+        price: "Rp59rb",
+        priceNote: "promo 100 pembeli pertama, normal Rp119rb, sekali bayar",
         highlights: [
           "Mulai di Sini",
           "Aturan Baku Agent (anti-echo, laporan harian, pola persetujuan)",
@@ -889,7 +889,7 @@ describe("Draft_Copy Sermo x Undertone dan Status_Pill", () => {
     const items = LANDING_REDESIGN_COPY.proofBand.items;
     assert.deepEqual(
       items.map((item) => item.value),
-      ["10", "21.00 WITA", "Rp149rb", "20"]
+      ["10", "21.00 WITA", "Rp59rb", "20"]
     );
     assert.equal(items[2].value, findPlan("starter-pack").price);
     const pro = findPlan("versi-pro");

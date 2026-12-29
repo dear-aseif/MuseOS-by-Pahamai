@@ -25,7 +25,7 @@ import { LANDING_UI } from "@/lib/landing/ui";
  * latar kartu (Requirement 20.5): sel memakai `cellDark`, sama dengan latar section.
  *
  * Empat kolom di lg (Requirement 22.5) berbobot 1 : 1,5 : 1,25 : 1 sesuai urutan butir
- * (10, 21.00 WITA, Rp149rb, 20); grid 2x2 sama lebar di bawahnya (Requirement 22.6).
+ * (10, 21.00 WITA, Rp59rb, 20); grid 2x2 sama lebar di bawahnya (Requirement 22.6).
  * Tiap kolom memakai batas bawah `min-content`, jadi kolom melebar seperlunya alih-alih
  * angka meluber ke sel tetangga, walau metrik font sistem berbeda. Tanpa overflow
  * horizontal di semua lebar.

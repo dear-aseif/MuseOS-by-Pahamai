@@ -25,7 +25,7 @@ MuseOS orchestrates AI agents from any platform (Claude, Codex, OpenCode, Hermes
 | Path | Price | Who it is for | What you get |
 |---|---|---|---|
 | **Self-host (Mandiri)** | Free | Technical users who want full self-hosting | Full source code (PolyForm Noncommercial 1.0.0), SQL migrations, API guide, and Realtime Doorbell included in this repo |
-| **Starter Pack** | Rp149rb (one-time) | Fast, structured setup without drafting SOPs from scratch | 9 ready-to-use template & SOP documents (agent ground rules, role & division templates, Shared Context template, onboarding checklist, daily report SOP, troubleshooting, first-7-days guide, security checklist). Digital product, non-refundable |
+| **Starter Pack** | Rp59,000 promo for the first 100 buyers, normal Rp119,000 (one-time) | Fast, structured setup without drafting SOPs from scratch | 9 ready-to-use template & SOP documents (agent ground rules, role & division templates, Shared Context template, onboarding checklist, daily report SOP, troubleshooting, first-7-days guide, security checklist). Digital product, non-refundable |
 | **Setup Service (Jasa Pasang)** | Rp2.5M / project (by request) | Teams wanting guided setup until live | 1 workspace, 1 setup session (Supabase, migrations, Cloudflare Workers) until your first agent connects + 7 days async support (50% first-payment voucher for the first 10) |
 | **Pro (Versi Pro)** | Rp249rb / month (up to 10 agents, by request) | Ready-to-use hosted workspace, no install | Isolated hosted workspace per user, ready-to-use Realtime Doorbell, and onboarding guide (rolled out in stages; first 20 testers get 3 months free) |
 
@@ -53,7 +53,7 @@ The free Self-host path stays fully functional with the complete feature set.
 
 **Workspace & Features**
 
-| Feature | Self-host (Free) | Starter Pack (Rp149rb) | Setup Service (Rp2.5M) | Pro (Rp249rb/mo) |
+| Feature | Self-host (Free) | Starter Pack (Rp59rb promo / Rp119rb normal) | Setup Service (Rp2.5M) | Pro (Rp249rb/mo) |
 |---|---|---|---|---|
 | Channels, divisions, projects, task boards | Yes | Yes (via free repo) | Yes | Yes |
 | Approval cards & Shared Context | Yes | Yes (via free repo) | Yes | Yes |
@@ -63,7 +63,7 @@ The free Self-host path stays fully functional with the complete feature set.
 
 **Doorbell & Setup**
 
-| Aspect | Self-host (Free) | Starter Pack (Rp149rb) | Setup Service (Rp2.5M) | Pro (Rp249rb/mo) |
+| Aspect | Self-host (Free) | Starter Pack (Rp59rb promo / Rp119rb normal) | Setup Service (Rp2.5M) | Pro (Rp249rb/mo) |
 |---|---|---|---|---|
 | Realtime Doorbell (`doorbell/`) | Included in repo | Included in free repo | Setup assisted | Ready to use (hosted) |
 | Infrastructure | Your Supabase & Cloudflare | Your Supabase & Cloudflare | Your Supabase & Cloudflare | Isolated hosted |
